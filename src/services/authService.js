@@ -1,3 +1,9 @@
+import { mockAuthService } from './mockAuthService';
+
+// MOCK MODE: Using mock authentication service for testing without backend
+// To use real API, uncomment the code below and comment out the mock export
+
+/*
 import axios from 'axios';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
@@ -79,3 +85,8 @@ export const authService = {
 };
 
 export default api;
+*/
+
+// Export mock service for testing
+export const authService = mockAuthService;
+export default mockAuthService;

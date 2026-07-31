@@ -1,0 +1,85 @@
+// Mock teacher data
+export const teachers = [
+    {
+        id: 1,
+        name: 'Sarah Teacher',
+        email: 'sarah.teacher@school.com',
+        teacherId: 'TCH001',
+        department: 'Mathematics',
+        subjects: ['Mathematics', 'Advanced Math'],
+        phone: '555-0201',
+        dateOfBirth: '1985-06-20',
+        joinDate: '2015-08-01',
+        qualification: 'M.Sc. Mathematics',
+        experience: 9,
+        classesAssigned: [1, 2, 3],
+        performance: 92,
+        status: 'active'
+    },
+    {
+        id: 2,
+        name: 'Dr. Michael Smith',
+        email: 'michael.smith@school.com',
+        teacherId: 'TCH002',
+        department: 'Science',
+        subjects: ['Physics', 'Chemistry'],
+        phone: '555-0202',
+        dateOfBirth: '1980-03-15',
+        joinDate: '2010-07-01',
+        qualification: 'Ph.D. Physics',
+        experience: 14,
+        classesAssigned: [4, 5],
+        performance: 95,
+        status: 'active'
+    },
+    {
+        id: 3,
+        name: 'Prof. Emily Johnson',
+        email: 'emily.johnson@school.com',
+        teacherId: 'TCH003',
+        department: 'English',
+        subjects: ['English Literature', 'Creative Writing'],
+        phone: '555-0203',
+        dateOfBirth: '1988-09-10',
+        joinDate: '2016-06-01',
+        qualification: 'M.A. English',
+        experience: 8,
+        classesAssigned: [6, 7],
+        performance: 89,
+        status: 'active'
+    },
+    {
+        id: 4,
+        name: 'Ms. Lisa Davis',
+        email: 'lisa.davis@school.com',
+        teacherId: 'TCH004',
+        department: 'History',
+        subjects: ['World History', 'Geography'],
+        phone: '555-0204',
+        dateOfBirth: '1990-12-05',
+        joinDate: '2018-08-01',
+        qualification: 'M.A. History',
+        experience: 6,
+        classesAssigned: [8],
+        performance: 87,
+        status: 'active'
+    },
+    {
+        id: 5,
+        name: 'Mr. Robert Wilson',
+        email: 'robert.wilson@school.com',
+        teacherId: 'TCH005',
+        department: 'Computer Science',
+        subjects: ['Programming', 'Web Development'],
+        phone: '555-0205',
+        dateOfBirth: '1987-04-25',
+        joinDate: '2017-09-01',
+        qualification: 'M.Tech. Computer Science',
+        experience: 7,
+        classesAssigned: [9, 10],
+        performance: 93,
+        status: 'active'
+    }
+];
+
+export default teachers;

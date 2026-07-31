@@ -1,0 +1,117 @@
+// Mock calendar events
+export const calendarEvents = [
+    {
+        id: 1,
+        title: 'Mathematics Midterm Exam',
+        date: '2024-02-20',
+        startTime: '09:00',
+        endTime: '11:00',
+        type: 'exam',
+        courseId: 1,
+        courseName: 'Mathematics 10',
+        location: 'Room 101',
+        description: 'Midterm examination covering chapters 1-5',
+        participants: ['students', 'teachers'],
+        createdBy: 1
+    },
+    {
+        id: 2,
+        title: 'Parent-Teacher Meeting',
+        date: '2024-02-25',
+        startTime: '15:00',
+        endTime: '18:00',
+        type: 'meeting',
+        courseId: null,
+        courseName: null,
+        location: 'Auditorium',
+        description: 'Quarterly parent-teacher conference',
+        participants: ['teachers', 'admin'],
+        createdBy: null
+    },
+    {
+        id: 3,
+        title: 'Physics Lab Session',
+        date: '2024-02-22',
+        startTime: '10:00',
+        endTime: '12:00',
+        type: 'lab',
+        courseId: 4,
+        courseName: 'Physics 11',
+        location: 'Lab 201',
+        description: 'Mechanics experiment - Pendulum motion',
+        participants: ['students'],
+        createdBy: 2
+    },
+    {
+        id: 4,
+        title: 'School Sports Day',
+        date: '2024-03-01',
+        startTime: '08:00',
+        endTime: '16:00',
+        type: 'event',
+        courseId: null,
+        courseName: null,
+        location: 'Sports Ground',
+        description: 'Annual inter-house sports competition',
+        participants: ['students', 'teachers', 'admin'],
+        createdBy: null
+    },
+    {
+        id: 5,
+        title: 'Chemistry Quiz',
+        date: '2024-02-18',
+        startTime: '14:00',
+        endTime: '15:00',
+        type: 'quiz',
+        courseId: 5,
+        courseName: 'Chemistry 10',
+        location: 'Lab 202',
+        description: 'Pop quiz on chemical equations',
+        participants: ['students'],
+        createdBy: 2
+    },
+    {
+        id: 6,
+        title: 'Programming Workshop',
+        date: '2024-02-28',
+        startTime: '13:00',
+        endTime: '15:00',
+        type: 'workshop',
+        courseId: 9,
+        courseName: 'Programming Fundamentals',
+        location: 'Computer Lab',
+        description: 'Advanced Python techniques workshop',
+        participants: ['students'],
+        createdBy: 5
+    },
+    {
+        id: 7,
+        title: 'Staff Meeting',
+        date: '2024-02-15',
+        startTime: '16:00',
+        endTime: '17:30',
+        type: 'meeting',
+        courseId: null,
+        courseName: null,
+        location: 'Conference Room',
+        description: 'Monthly staff coordination meeting',
+        participants: ['teachers', 'admin'],
+        createdBy: null
+    },
+    {
+        id: 8,
+        title: 'Literature Essay Submission',
+        date: '2024-03-01',
+        startTime: '23:59',
+        endTime: '23:59',
+        type: 'deadline',
+        courseId: 6,
+        courseName: 'English Literature 10',
+        location: 'Online',
+        description: 'Final deadline for Shakespeare essay submission',
+        participants: ['students'],
+        createdBy: 3
+    }
+];
+
+export default calendarEvents;

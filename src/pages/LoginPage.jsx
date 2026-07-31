@@ -40,11 +40,11 @@ const LoginPage = () => {
     setError('');
 
     const result = await login(formData);
-    
+
     if (!result.success) {
       setError(result.error);
     }
-    
+
     setIsLoading(false);
   };
 
@@ -156,9 +156,12 @@ const LoginPage = () => {
           </div>
 
           <div className="text-center">
-            <p className="text-sm text-gray-600">
-              Demo credentials: admin@school.com / password
-            </p>
+            <div className="text-sm text-gray-600 space-y-1">
+              <p className="font-semibold">Demo Credentials:</p>
+              <p>Student: student@school.com / password</p>
+              <p>Teacher: teacher@school.com / password</p>
+              <p>Admin: admin@school.com / password</p>
+            </div>
           </div>
         </form>
       </div>

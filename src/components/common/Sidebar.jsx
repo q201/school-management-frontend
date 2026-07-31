@@ -1,11 +1,12 @@
 import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { 
-  Home, 
-  Users, 
-  BookOpen, 
-  BarChart3, 
-  Calendar, 
+import {
+  Home,
+  Users,
+  BookOpen,
+  BarChart3,
+  Calendar,
   Settings,
   GraduationCap,
   UserCheck,
@@ -15,6 +16,7 @@ import {
 
 const Sidebar = () => {
   const { user } = useAuth();
+  const location = useLocation();
 
   const getMenuItems = () => {
     const commonItems = [
@@ -26,12 +28,13 @@ const Sidebar = () => {
       case 'student':
         return [
           ...commonItems,
-          { icon: BookOpen, label: 'My Courses', path: '/courses' },
+          { icon: BookOpen, label: 'My Courses', path: '/my-courses' },
           { icon: BarChart3, label: 'Performance', path: '/performance' },
           { icon: Award, label: 'Achievements', path: '/achievements' },
           { icon: FileText, label: 'Assignments', path: '/assignments' },
+          { icon: UserCheck, label: 'Attendance', path: '/attendance' },
         ];
-      
+
       case 'teacher':
         return [
           ...commonItems,
@@ -41,7 +44,7 @@ const Sidebar = () => {
           { icon: FileText, label: 'Assignments', path: '/assignments' },
           { icon: UserCheck, label: 'Attendance', path: '/attendance' },
         ];
-      
+
       case 'admin':
         return [
           ...commonItems,
@@ -51,7 +54,7 @@ const Sidebar = () => {
           { icon: BarChart3, label: 'Reports', path: '/reports' },
           { icon: Settings, label: 'Settings', path: '/settings' },
         ];
-      
+
       default:
         return commonItems;
     }
@@ -60,8 +63,9 @@ const Sidebar = () => {
   const menuItems = getMenuItems();
 
   return (
-    <div className="bg-white w-64 shadow-lg border-r border-gray-200">
-      <div className="p-6">
+    <div className="bg-white w-64 shadow-lg border-r border-gray-200 flex flex-col h-screen">
+      {/* Header */}
+      <div className="p-6 flex-shrink-0">
         <div className="flex items-center space-x-2">
           <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
             <GraduationCap className="w-5 h-5 text-white" />
@@ -70,26 +74,32 @@ const Sidebar = () => {
         </div>
       </div>
 
-      <nav className="mt-6">
-        <ul className="space-y-1 px-4">
+      {/* Navigation - scrollable */}
+      <nav className="mt-6 flex-1 overflow-y-auto">
+        <ul className="space-y-1 px-4 pb-4">
           {menuItems.map((item) => {
             const Icon = item.icon;
+            const isActive = location.pathname === item.path;
             return (
               <li key={item.path}>
-                <a
-                  href={item.path}
-                  className="flex items-center space-x-3 px-4 py-3 text-gray-700 rounded-lg hover:bg-primary-50 hover:text-primary-700 transition-colors duration-200"
+                <Link
+                  to={item.path}
+                  className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors duration-200 ${isActive
+                      ? 'bg-primary-50 text-primary-700 font-medium'
+                      : 'text-gray-700 hover:bg-primary-50 hover:text-primary-700'
+                    }`}
                 >
                   <Icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
-                </a>
+                </Link>
               </li>
             );
           })}
         </ul>
       </nav>
 
-      <div className="absolute bottom-4 left-4 right-4">
+      {/* User Profile - always visible at bottom */}
+      <div className="p-4 flex-shrink-0 border-t border-gray-200">
         <div className="bg-primary-50 rounded-lg p-4">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
